@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { getAllUsers } from "@/services/user-services";
 export default async function Home() {
   const users = await getAllUsers()
