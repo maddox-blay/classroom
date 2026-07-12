@@ -6,14 +6,17 @@ import { z } from "zod";
 import prisma from "./lib/prisma"
 
 const credentialsSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(1),
+  email: z
+  .email(),
+  password: z
+  .string()
+  .min(8),
 });
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
   pages: {
-    signIn: "/login"
+    signIn: "/login",
   },
   providers: [
     Credentials({

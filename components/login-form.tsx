@@ -1,6 +1,9 @@
 "use client"
 import { cn } from "@/lib/utils"
+import { useForm } from "react-hook-form"
 import { Button } from "@/components/ui/button"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { loginSchema, loginValues } from "@/schemas/login-schema"
 import {
   Card,
   CardContent,
@@ -11,19 +14,33 @@ import {
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { signIn } from "next-auth/react"
-
+import {SignInAction} from "@/actions/signin-action"
+import Link from "next/link"
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
 
-  const credentialsAction = (formData: FormData) => {
-    signIn("credentials", formData)
+  const form = useForm<loginValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: '',
+      password: '',
+    }
+
+  })
+
+  const credentialsAction = async (formData: loginValues) => {
+    const{
+      email,
+      password
+    } = formData  
+    await SignInAction( email as string, password as string);
   }
  
   return (
@@ -36,17 +53,21 @@ export function LoginForm({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form action={credentialsAction}>
+          <form onSubmit={form.handleSubmit(credentialsAction)}>
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
                 <Input
                   id="email"
                   type="email"
-                  name="email"
+                  aria-invalid={!!form.formState.errors.email}
                   placeholder="m@example.com"
                   required
+                  {...form.register("email")}
                 />
+                {form.formState.errors.email && (
+                  <FieldError errors={[form.formState.errors.email]}/>
+                )}
               </Field>
               <Field>
                 <div className="flex items-center">
@@ -61,9 +82,13 @@ export function LoginForm({
                 <Input 
                   id="password" 
                   type="password" 
-                  name="password" 
-                  required 
+                  aria-invalid={!!form.formState.errors.password}
+                  required
+                  {...form.register("password")}
                 />
+                {form.formState.errors.password && (
+                <FieldError errors={[form.formState.errors.password]} />
+                )}
               </Field>
               <Field>
                 <Button type="submit">Login</Button>
@@ -71,7 +96,7 @@ export function LoginForm({
                   Login with Google
                 </Button>
                 <FieldDescription className="text-center">
-                  Don&apos;t have an account? <a href="#">Sign up</a>
+                  Don&apos;t have an account? <Link href="/signup">Sign up</Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>
