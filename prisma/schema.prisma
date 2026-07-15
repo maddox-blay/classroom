@@ -9,18 +9,36 @@ datasource db {
 
 model User {
   id            String          @id @default(cuid())
-  name          String?
   email         String          @unique
+  name          String?
+  createdAt     DateTime        @default(now())
   emailVerified DateTime?
-  password      String?
   image         String?
+  updatedAt     DateTime        @updatedAt
+  password      String?
   accounts      Account[]
-  sessions      Session[]
-  // Optional for WebAuthn support
   Authenticator Authenticator[]
+  enrollments   Enrollment[]
+  sessions      Session[]
+}
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model Enrollment {
+  id          String    @id @default(cuid())
+  userId      String
+  classroomId String
+  role        Role
+  createdAt   DateTime  @default(now())
+  classroom   Classroom @relation(fields: [classroomId], references: [id])
+  user        User      @relation(fields: [userId], references: [id])
+
+  @@unique([userId, classroomId])
+}
+
+model Classroom {
+  id          String       @id @default(cuid())
+  name        String
+  createdAt   DateTime     @default(now())
+  enrollments Enrollment[]
 }
 
 model Account {
@@ -35,11 +53,9 @@ model Account {
   scope             String?
   id_token          String?
   session_state     String?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([provider, providerAccountId])
 }
@@ -48,10 +64,9 @@ model Session {
   sessionToken String   @unique
   userId       String
   expires      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 }
 
 model VerificationToken {
@@ -62,7 +77,6 @@ model VerificationToken {
   @@id([identifier, token])
 }
 
-// Optional for WebAuthn support
 model Authenticator {
   credentialID         String  @unique
   userId               String
@@ -72,8 +86,12 @@ model Authenticator {
   credentialDeviceType String
   credentialBackedUp   Boolean
   transports           String?
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user                 User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([userId, credentialID])
+}
+
+enum Role {
+  ADMIN
+  STUDENT
 }

@@ -1,0 +1,12 @@
+[33m2c94f6d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m feat: add Sheet and Sidebar components with supporting utilities
+[33m037235b[m[33m ([m[1;31morigin/main[m[33m)[m fix: add dynamic export to enable server-side rendering
+[33m2f372fa[m fix: add missing postinstall script to generate Prisma client
+[33mb387ac3[m refactor: update Home component to display user list and remove unused code; enhance login form with validation and error handling
+[33m3290ff2[m implement signup functionality with validation and user creation
+[33ma447c9f[m added Toaster component for notifications and integrated it into RootLayout
+[33mc9668fb[m added and setup signin form
+[33m33d5a68[m added authjs
+[33m86e70a1[m initialized shadcnui
+[33m473446c[m added react-hook-form, zod and @hookform/resolvers
+[33m4c9fee0[m added prisma orm
+[33m0951e87[m initial commit
