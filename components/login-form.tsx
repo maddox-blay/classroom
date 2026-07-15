@@ -19,7 +19,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import {SignInAction} from "@/actions/signin-action"
+import { SignInAction } from "@/actions/signin-action"
 import Link from "next/link"
 export function LoginForm({
   className,
@@ -36,13 +36,13 @@ export function LoginForm({
   })
 
   const credentialsAction = async (formData: loginValues) => {
-    const{
+    const {
       email,
       password
-    } = formData  
-    await SignInAction( email as string, password as string);
+    } = formData
+    await SignInAction(email, password);
   }
- 
+
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
@@ -66,7 +66,7 @@ export function LoginForm({
                   {...form.register("email")}
                 />
                 {form.formState.errors.email && (
-                  <FieldError errors={[form.formState.errors.email]}/>
+                  <FieldError errors={[form.formState.errors.email]} />
                 )}
               </Field>
               <Field>
@@ -79,15 +79,15 @@ export function LoginForm({
                     Forgot your password?
                   </a>
                 </div>
-                <Input 
-                  id="password" 
-                  type="password" 
+                <Input
+                  id="password"
+                  type="password"
                   aria-invalid={!!form.formState.errors.password}
                   required
                   {...form.register("password")}
                 />
                 {form.formState.errors.password && (
-                <FieldError errors={[form.formState.errors.password]} />
+                  <FieldError errors={[form.formState.errors.password]} />
                 )}
               </Field>
               <Field>
