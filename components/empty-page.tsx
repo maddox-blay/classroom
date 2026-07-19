@@ -1,6 +1,6 @@
-import { ArrowUpRightIcon, Book } from "lucide-react"
-
+import { Book } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { NewClassForm } from "./create-class-form"
 import {
     Empty,
     EmptyContent,
@@ -24,10 +24,9 @@ export default function EmptyPage() {
                 </EmptyDescription>
             </EmptyHeader>
             <EmptyContent className="flex-row justify-center gap-2">
-                <Button>Create Classroom</Button>
+                <NewClassForm />
                 <Button variant="outline">Join Clasroom</Button>
             </EmptyContent>
-            <Button variant="link" className="text-muted-foreground" size="sm" nativeButton={false} render={<a href="#">Learn More <ArrowUpRightIcon /></a>} />
         </Empty>
     )
 }
