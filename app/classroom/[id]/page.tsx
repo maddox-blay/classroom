@@ -7,7 +7,24 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 
-export default function Page() {
+import { getClassById } from "@/services/classroom-service";
+
+
+export default async function ClassroomPage({
+  params
+}: {
+  params: Promise<{ id: string }>
+}) {
+
+  const { id } = await params;
+
+  const classroom = await getClassById(id);
+
+
+  if (!classroom) {
+    return <div>Classroom not found</div>
+  }
+
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -20,6 +37,7 @@ export default function Page() {
           />
           <Header />
         </header>
+        <span>classroom code: {classroom.code}</span>
         <div className="flex flex-1 flex-col gap-4 p-4">
           <div className="grid auto-rows-min gap-4 md:grid-cols-3">
             <div className="aspect-video rounded-xl bg-muted/50" />

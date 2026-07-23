@@ -9,6 +9,7 @@ import {
     EmptyMedia,
     EmptyTitle,
 } from "@/components/ui/empty"
+import JoinClassroomDialog from "./join-class-dialog"
 
 export default function EmptyPage() {
     return (
@@ -25,7 +26,7 @@ export default function EmptyPage() {
             </EmptyHeader>
             <EmptyContent className="flex-row justify-center gap-2">
                 <NewClassForm />
-                <Button variant="outline">Join Clasroom</Button>
+                <JoinClassroomDialog />
             </EmptyContent>
         </Empty>
     )

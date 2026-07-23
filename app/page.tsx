@@ -4,17 +4,14 @@ import { Header } from "@/components/ui/header";
 import { auth } from "@/auth";
 import EmptyPage from "@/components/empty-page";
 import { NewClassForm } from "@/components/create-class-form";
-import { getEnrollmentsByUserId } from "@/services/enrollment-service";
+import { getClassroomsByUserId } from "@/services/classroom-service";
 
 export default async function Home() {
   const currentUser = await auth();
 
-  let classes: { id: string; name: string }[] = [];
-
-  if (currentUser?.user?.id) {
-    const userEnrollments = await getEnrollmentsByUserId(currentUser.user.id);
-    classes = userEnrollments.map((e) => e.classroom);
-  }
+  const classes = currentUser?.user?.id
+    ? await getClassroomsByUserId(currentUser.user.id)
+    : [];
 
   return (
     <div className="flex flex-col flex-1 items-start justify-start">
@@ -30,7 +27,7 @@ export default async function Home() {
           <EmptyPage />
         ) : (
           classes.map((classroom) => (
-            <CourseCard key={classroom.id} name={classroom.name} />
+            <CourseCard key={classroom.id} classroom={classroom} />
           ))
         )}
       </div>

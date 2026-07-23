@@ -8,3 +8,7 @@ export const classroomSchema = z.object({
 });
 
 export type classroomValues = z.infer<typeof classroomSchema>;
+
+export const classroomIdSchema = z.string().cuid({
+    message: "Invalid classroom ID",
+});

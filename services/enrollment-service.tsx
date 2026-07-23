@@ -49,3 +49,25 @@ export async function getEnrollmentsByUserId(userId: string) {
         },
     });
 }
+
+export async function getEnrollmentbyIds(userId: string, classroomId: string) {
+    return await prisma.enrollment.findUnique({
+        where: {
+            userId_classroomId: {
+                userId: userId,
+                classroomId: classroomId
+            }
+        },
+        select: {
+            id: true,
+            role: true,
+            createdAt: true,
+            classroom: {
+                select: {
+                    id: true,
+                    name: true,
+                },
+            },
+        },
+    });
+}

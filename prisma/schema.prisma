@@ -36,7 +36,8 @@ model Enrollment {
 
 model Classroom {
   id          String       @id @default(cuid())
-  name        String       @unique
+  name        String
+  code        String?      @unique
   createdAt   DateTime     @default(now())
   enrollments Enrollment[]
 }

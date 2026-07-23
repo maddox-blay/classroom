@@ -25,7 +25,8 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { classroomSchema, classroomValues } from "@/schemas/classroom-schema"
-import createClass from "@/actions/classroom-action"
+import { createClass } from "@/actions/classroom-action"
+import JoinClassroomDialog from "./join-class-dialog"
 
 export function NewClassForm({
     className,
@@ -97,9 +98,7 @@ export function NewClassForm({
                             </Field>
                             <Field>
                                 <Button type="submit">Save</Button>
-                                <Button variant="outline" type="button">
-                                    join with code
-                                </Button>
+                                <JoinClassroomDialog />
                             </Field>
                         </FieldGroup>
                     </form>
